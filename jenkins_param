@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Deploy') {
+            steps {
+                script {
+                    if (params.ENV == 'dev') {
+                        echo 'Deploying to DEV'
+                    }
+                    if (params.ENV == 'qa') {
+                        echo 'Deploying to QA'
+                    }
+                    if (params.ENV == 'prod') {
+                        input "Approve PROD deployment?"
+                        echo 'Deploying to PROD'
+                    }
+                }
+            }
+        }
+    }
+}
